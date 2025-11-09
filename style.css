@@ -1,0 +1,415 @@
+/* ---------------------------------------------------- */
+/* CSS Variables for Theme (Light Mode Default) */
+/* ---------------------------------------------------- */
+:root {
+    --primary-color: #2C7BE5; /* Biru Muda */
+    --secondary-color: #00BFA6; /* Hijau Pemasukan */
+    --expense-color: #FA5252; /* Merah Pengeluaran */
+    --bg-color: #F8F9FA; /* Latar Belakang Cerah */
+    --card-bg-color: #FFFFFF; /* Latar Card */
+    --text-color: #333;
+    --text-light: #6c757d;
+    --header-bg: #FFFFFF;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --pop-font: 'Poppins', sans-serif;
+    --body-font: 'Inter', sans-serif;
+}
+
+/* Dark Mode Variables */
+[data-theme='dark'] {
+    --primary-color: #00E676; /* Hijau cerah untuk Dark Mode Primary */
+    --secondary-color: #00BFA6; /* Tetap hijau */
+    --expense-color: #E57373; /* Merah gelap */
+    --bg-color: #1E1E1E; /* Latar Belakang Gelap */
+    --card-bg-color: #2C2C2C; /* Latar Card Gelap */
+    --text-color: #EEE;
+    --text-light: #B0B0B0;
+    --header-bg: #2C2C2C;
+    --shadow-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------------------------------------------------- */
+/* Base & Typography */
+/* ---------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-family: var(--pop-font);
+    color: var(--text-color);
+}
+
+h1 { font-size: clamp(24px, 5vw, 36px); }
+h2 { font-size: clamp(20px, 4vw, 28px); margin-bottom: 15px; }
+
+/* ---------------------------------------------------- */
+/* Header & Theme Toggle */
+/* ---------------------------------------------------- */
+header {
+    background-color: var(--header-bg);
+    box-shadow: 0 2px 4px var(--shadow-color);
+    padding: 15px 0;
+    margin-bottom: 30px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.2em;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.theme-toggle-btn:hover {
+    background-color: rgba(44, 123, 229, 0.1);
+    transform: scale(1.05);
+}
+
+/* ---------------------------------------------------- */
+/* Card Component */
+/* ---------------------------------------------------- */
+.card {
+    background-color: var(--card-bg-color);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    height: 100%;
+}
+
+/* ---------------------------------------------------- */
+/* Form & Buttons */
+/* ---------------------------------------------------- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 16px;
+}
+
+.gradient-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: white;
+    background-image: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.gradient-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.secondary-btn {
+    padding: 10px 15px;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    background: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ---------------------------------------------------- */
+/* Summary Section */
+/* ---------------------------------------------------- */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.summary-grid h3 {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.summary-grid p {
+    font-size: 2em;
+    font-weight: 700;
+    font-family: var(--pop-font);
+}
+
+.income-card p { color: var(--secondary-color); }
+.expense-card p { color: var(--expense-color); }
+.balance-card p { color: var(--primary-color); }
+
+/* ---------------------------------------------------- */
+/* Layout Grid (Main Sections) */
+/* ---------------------------------------------------- */
+.top-section-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.chart-filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+}
+
+.chart-card canvas {
+    /* Aturan Penting untuk membuat Canvas Responsif */
+    max-width: 100%;
+    height: auto !important; /* Biarkan tinggi menyesuaikan agar tidak terdistorsi */
+}
+
+.summary-report-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.action-buttons {
+    margin-top: 15px;
+}
+
+#summary-section {
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+#summary-section p {
+    margin-bottom: 8px;
+    font-size: 1.1em;
+}
+
+#summary-section span {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* ---------------------------------------------------- */
+/* Transaction List & Filter */
+/* ---------------------------------------------------- */
+.transaction-section {
+    margin-bottom: 50px;
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.filter-controls select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #D1D5DB;
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--shadow-color);
+    transition: all 0.5s ease;
+    /* Animasi Fade In */
+    opacity: 1;
+    max-height: 100px;
+}
+
+.transaction-item.fade-out {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+}
+
+.transaction-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.transaction-desc {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.transaction-date {
+    font-size: 0.85em;
+    color: var(--text-light);
+}
+
+.transaction-amount {
+    font-family: var(--pop-font);
+    font-weight: 700;
+    margin-left: 15px;
+    min-width: 120px;
+    text-align: right;
+}
+
+.income-text { color: var(--secondary-color); }
+.expense-text { color: var(--expense-color); }
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--expense-color);
+    cursor: pointer;
+    font-size: 1.2em;
+    margin-left: 15px;
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+}
+
+.empty-state-text {
+    text-align: center;
+    color: var(--text-light);
+    font-style: italic;
+    padding: 40px;
+    border: 1px dashed var(--text-light);
+    border-radius: 8px;
+}
+
+/* ---------------------------------------------------- */
+/* Notifications / Alert */
+/* ---------------------------------------------------- */
+.alert-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform: translateY(-20px);
+}
+
+.alert-box.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* ---------------------------------------------------- */
+/* Footer */
+/* ---------------------------------------------------- */
+footer {
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid var(--shadow-color);
+    background-color: var(--card-bg-color);
+    font-size: 0.9em;
+    color: var(--text-light);
+}
+
+/* ---------------------------------------------------- */
+/* Responsive Design (Mobile First) */
+/* ---------------------------------------------------- */
+@media (max-width: 768px) {
+    .top-section-grid, .chart-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        order: 1; /* Form di atas Ringkasan di mobile */
+    }
+
+    .summary-grid {
+        order: 2;
+        grid-template-columns: 1fr; /* Semua summary jadi satu kolom */
+    }
+    
+    .transaction-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .transaction-amount {
+        align-self: flex-end;
+        margin: 5px 0 0;
+    }
+
+    .delete-btn {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+    }
+    
+    .transaction-item {
+        position: relative;
+    }
+}

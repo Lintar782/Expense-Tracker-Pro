@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Expense Tracker Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <h1>💰 Expense Tracker Pro</h1>
+            <button id="theme-toggle" class="theme-toggle-btn">
+                <span>☀️</span> </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="notification" class="alert-box"></div>
+
+        <section class="top-section-grid">
+            <div class="card form-card">
+                <h2>Tambah Transaksi Baru</h2>
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="description">Deskripsi</label>
+                        <input type="text" id="description" placeholder="Ex: Gaji bulanan, Kopi, Bayar Listrik" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Nominal (Rp)</label>
+                        <input type="number" id="amount" placeholder="Contoh: 500000" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Tipe Transaksi</label>
+                        <select id="category" required>
+                            <option value="Pemasukan">Pemasukan 💚</option>
+                            <option value="Pengeluaran">Pengeluaran ❤️</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="gradient-btn">Tambah Transaksi</button>
+                </form>
+            </div>
+
+            <div class="summary-grid">
+                <div class="card income-card">
+                    <h3>Total Pemasukan 💚</h3>
+                    <p id="total-income">Rp0</p>
+                </div>
+                <div class="card expense-card">
+                    <h3>Total Pengeluaran ❤️</h3>
+                    <p id="total-expense">Rp0</p>
+                </div>
+                <div class="card balance-card">
+                    <h3>Saldo Bersih 💰</h3>
+                    <p id="net-balance">Rp0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="chart-filter-grid">
+            <div class="card chart-card">
+                <h2>Visualisasi Keuangan</h2>
+                <canvas id="pie-chart"></canvas>
+            </div>
+             <div class="card summary-report-card">
+                <h2>Ringkasan & Aksi Cepat</h2>
+                <div id="summary-section">
+                    <p>Transaksi Terbanyak: <span id="most-frequent">-</span></p>
+                    <p>Rasio Income vs Expense: <span id="ratio">-</span></p>
+                </div>
+                <div class="action-buttons">
+                     <button id="download-csv-btn" class="secondary-btn">Download Report (CSV)</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="transaction-section">
+            <div class="transaction-header">
+                <h2>Daftar Transaksi</h2>
+                <div class="filter-controls">
+                    <label for="filter">Filter:</label>
+                    <select id="filter">
+                        <option value="all">Semua</option>
+                        <option value="income">Pemasukan</option>
+                        <option value="expense">Pengeluaran</option>
+                    </select>
+                </div>
+            </div>
+            <div id="transactions-list" class="transactions-list">
+                <p id="empty-state" class="empty-state-text">“Belum ada data transaksi. Yuk mulai catat keuanganmu!”</p>
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Expense Tracker Pro. Dibuat dengan Vanilla JS.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
